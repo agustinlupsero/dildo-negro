@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>dildo negro</title>
+  <style>
+    :root {
+      --bg-canvas: #F8F8FF;
+      --surface: #FFFFFF;
+      --border: #E4E4F0;
+      --accent: #9966CC;
+      --accent-dark: #7E4EB0;
+      --text: #18181F;
+      --muted: #676778;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Splash */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.4s ease;
+    }
+    #splashScreen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .splash-frame {
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 22px;
+      background: #EFEFF8;
+    }
+    .splash-frame img,
+    .splash-frame canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 22px;
+    }
+    .splash-skip {
+      margin-top: 18px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+
+    /* Login */
+    #loginScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 360px;
+    }
+    .login-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .login-sub {
+      margin: 6px 0 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .field-group {
+      margin-bottom: 16px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 44px 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .field-input.no-icon {
+      padding-right: 14px;
+    }
+    .field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(153, 102, 204, 0.16);
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .eye-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+    .strength-box {
+      margin-top: 8px;
+    }
+    .strength-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .strength-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #E6E6F2;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.99);
+      background: var(--accent-dark);
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .providers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-provider {
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .btn-provider svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* App Principal */
+    #appRoot {
+      min-height: 100dvh;
+      width: 100%;
+      background: var(--bg-canvas);
+      padding-bottom: 108px;
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 20px 24px 12px;
+      background: rgba(248, 248, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .app-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .app-main {
+      padding: 8px 24px 0;
+    }
+    .view-section {
+      display: none;
+      min-height: 60dvh;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Perfil */
+    .profile-wrap {
+      max-width: 440px;
+      padding-top: 8px;
+    }
+    .profile-card {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .profile-email {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .profile-provider {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .profile-action {
+      width: 100%;
+      padding: 14px 2px;
+      border: none;
+      border-bottom: 1px solid #ECECF6;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .profile-action.muted {
+      color: var(--muted);
+      border-bottom: none;
+    }
+    .btn-logout {
+      width: 100%;
+      height: 46px;
+      margin-top: 20px;
+      border-radius: 14px;
+      border: 1px solid #F3C6C6;
+      background: #FFF5F5;
+      color: #C62828;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Barra inferior flotante #9966CC translúcida */
+    .dock-nav {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: rgba(153, 102, 204, 0.86);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 28px rgba(102, 51, 153, 0.26);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .nav-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH -->
+  <div id="splashScreen">
+    <div class="splash-frame">
+      <img id="splashImg" alt="" class="hidden" />
+      <canvas id="splashCanvas" width="600" height="800" class="hidden"></canvas>
+    </div>
+    <button type="button" id="skipSplashBtn" class="splash-skip">Saltar</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginScreen" class="hidden">
+    <div class="login-box">
+      <h1 class="login-title">Entrar</h1>
+      <p class="login-sub">Usá tu correo o un acceso rápido.</p>
+
+      <form id="loginForm">
+        <div class="field-group">
+          <label for="emailInput" class="field-label">Correo electrónico</label>
+          <input type="email" id="emailInput" required placeholder="tu@correo.com" class="field-input no-icon" />
+        </div>
+
+        <div class="field-group">
+          <label for="passwordInput" class="field-label">Contraseña</label>
+          <div class="password-wrap">
+            <input type="password" id="passwordInput" required placeholder="••••••••" class="field-input" />
+            <button type="button" id="togglePasswordBtn" aria-label="Mostrar u ocultar contraseña" class="eye-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="strengthWrapper" class="strength-box hidden">
+            <div class="strength-row">
+              <span>Seguridad</span>
+              <span id="strengthLabel">Débil</span>
+            </div>
+            <div class="strength-track">
+              <div id="strengthBar" class="strength-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Continuar</button>
+      </form>
+
+      <div class="divider">o</div>
+
+      <div class="providers">
+        <button type="button" onclick="loginWithProvider('Google')" class="btn-provider">
+          <svg viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.25 0-6.01-2.19-7-5.15H.96v3.14C3.05 21.3 7.24 24 12 24z"/>
+            <path fill="#FBBC05" d="M5 14c-.25-.73-.39-1.51-.39-2.3s.14-1.57.39-2.3V6.26H.96C.35 7.47 0 8.85 0 11.7s.35 4.23.96 5.44L5 14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.05 2.7.96 6.86L5 10c.99-2.96 3.75-5.25 7-5.25z"/>
+          </svg>
+          <span>Google</span>
+        </button>
+
+        <button type="button" onclick="loginWithProvider('Apple')" class="btn-provider">
+          <svg viewBox="0 0 24 24" fill="#18181F">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+          </svg>
+          <span>Apple</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="appRoot" class="hidden">
+    <header class="app-header">
+      <h1 id="headerTitle" class="app-title">Inicio</h1>
+    </header>
+
+    <main class="app-main">
+      <section id="view-inicio" class="view-section active"></section>
+      <section id="view-descubrir" class="view-section"></section>
+      <section id="view-perfil" class="view-section">
+        <div class="profile-wrap">
+          <div class="profile-card">
+            <p id="profileEmail" class="profile-email">usuario@correo.com</p>
+            <p id="profileProvider" class="profile-provider">Sesión iniciada</p>
+          </div>
+
+          <input type="file" id="customSplashInput" accept="image/*" multiple class="hidden" />
+          <button type="button" onclick="document.getElementById('customSplashInput').click()" class="profile-action">
+            Cambiar imágenes de entrada (hasta 5)
+          </button>
+          <button type="button" onclick="replaySplash()" class="profile-action">
+            Repetir animación de entrada
+          </button>
+          <button type="button" onclick="resetSplashImages()" class="profile-action muted">
+            Restaurar imágenes por defecto
+          </button>
+
+          <button type="button" onclick="logout()" class="btn-logout">Cerrar sesión</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="dock-nav">
+      <button type="button" data-tab="inicio" class="nav-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9.75L12 3l9 6.75V20a1 1 0 01-1 1h-5.25v-6h-5.5v6H4a1 1 0 01-1-1V9.75z" />
+        </svg>
+        <span>Inicio</span>
+      </button>
+
+      <button type="button" data-tab="descubrir" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+        </svg>
+        <span>Descubrir</span>
+      </button>
+
+      <button type="button" data-tab="perfil" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        <span>Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const DEFAULT_SPLASH_FILES = [
+      "1000187542.jpg",
+      "1000187539.jpg",
+      "1000187541.jpg",
+      "1000187538.jpg",
+      "1000187540.jpg"
+    ];
+
+    const FALLBACK_PALETTES = [
+      { bg1: "#E06D3B", bg2: "#2C3559" },
+      { bg1: "#3B281E", bg2: "#C49A6C" },
+      { bg1: "#6C7354", bg2: "#C9BA7B" },
+      { bg1: "#182338", bg2: "#588BAE" },
+      { bg1: "#3D3428", bg2: "#8B7355" }
+    ];
+
+    const STORAGE_SESSION_KEY = "mi_app_session_v1";
+    const STORAGE_SPLASH_KEY = "mi_app_custom_splash_v1";
+
+    function getActiveSplashSources() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_SPLASH_KEY) || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return DEFAULT_SPLASH_FILES;
+    }
+
+    function drawCanvasFallback(canvas, index) {
+      const ctx = canvas.getContext("2d");
+      const p = FALLBACK_PALETTES[index % FALLBACK_PALETTES.length];
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, p.bg1);
+      grad.addColorStop(1, p.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    let splashTimer = null;
+    let splashDoneCallback = null;
+    let splashFinished = false;
+
+    function finishSplashNow() {
+      if (splashFinished) return;
+      splashFinished = true;
+      if (splashTimer) {
+        clearTimeout(splashTimer);
+        splashTimer = null;
+      }
+      const splash = document.getElementById("splashScreen");
+      splash.classList.add("fade-out");
+      setTimeout(() => {
+        splash.classList.add("hidden");
+        if (typeof splashDoneCallback === "function") {
+          const cb = splashDoneCallback;
+          splashDoneCallback = null;
+          cb();
+        }
+      }, 260);
+    }
+
+    function playSplashSequence(onComplete) {
+      const splash = document.getElementById("splashScreen");
+      const img = document.getElementById("splashImg");
+      const canvas = document.getElementById("splashCanvas");
+      const sources = getActiveSplashSources();
+
+      splashFinished = false;
+      splashDoneCallback = onComplete;
+
+      if (splashTimer) clearTimeout(splashTimer);
+      splash.classList.remove("hidden", "fade-out");
+      img.classList.add("hidden");
+      canvas.classList.add("hidden");
+
+      // Respaldo de seguridad: nunca quedarse en blanco
+      const safetyTimer = setTimeout(finishSplashNow, 3400);
+
+      let idx = 0;
+
+      function showNext() {
+        if (splashFinished) return;
+        if (idx >= sources.length) {
+          clearTimeout(safetyTimer);
+          finishSplashNow();
+          return;
+        }
+
+        const currentIndex = idx;
+        const src = sources[currentIndex];
+        drawCanvasFallback(canvas, currentIndex);
+        canvas.classList.remove("hidden");
+        img.classList.add("hidden");
+
+        const testImg = new Image();
+        testImg.onload = () => {
+          if (splashFinished) return;
+          canvas.classList.add("hidden");
+          img.src = src;
+          img.classList.remove("hidden");
+        };
+        testImg.onerror = () => {
+          if (splashFinished) return;
+          img.classList.add("hidden");
+          drawCanvasFallback(canvas, currentIndex);
+          canvas.classList.remove("hidden");
+        };
+        testImg.src = src;
+
+        idx++;
+        splashTimer = setTimeout(showNext, 390);
+      }
+
+      splashTimer = setTimeout(showNext, 120);
+    }
+
+    document.getElementById("skipSplashBtn").addEventListener("click", finishSplashNow);
+
+    function replaySplash() {
+      playSplashSequence(() => {
+        document.getElementById("appRoot").classList.remove("hidden");
+      });
+    }
+
+    document.getElementById("customSplashInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 5);
+      if (!files.length) return;
+      Promise.all(
+        files.map(file => new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        }))
+      ).then(dataUrls => {
+        try {
+          localStorage.setItem(STORAGE_SPLASH_KEY, JSON.stringify(dataUrls));
+          replaySplash();
+        } catch (err) {
+          alert("Las imágenes son demasiado pesadas para guardarlas en el navegador.");
+        }
+      });
+    });
+
+    function resetSplashImages() {
+      localStorage.removeItem(STORAGE_SPLASH_KEY);
+      replaySplash();
+    }
+
+    const passwordInput = document.getElementById("passwordInput");
+    const strengthWrapper = document.getElementById("strengthWrapper");
+    const strengthBar = document.getElementById("strengthBar");
+    const strengthLabel = document.getElementById("strengthLabel");
+
+    passwordInput.addEventListener("input", () => {
+      const val = passwordInput.value;
+      if (!val) {
+        strengthWrapper.classList.add("hidden");
+        return;
+      }
+      strengthWrapper.classList.remove("hidden");
+
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (score <= 2) {
+        strengthBar.style.width = "33%";
+        strengthBar.style.backgroundColor = "#EF4444";
+        strengthLabel.textContent = "Débil";
+        strengthLabel.style.color = "#DC2626";
+      } else if (score <= 4) {
+        strengthBar.style.width = "66%";
+        strengthBar.style.backgroundColor = "#F59E0B";
+        strengthLabel.textContent = "Media";
+        strengthLabel.style.color = "#D97706";
+      } else {
+        strengthBar.style.width = "100%";
+        strengthBar.style.backgroundColor = "#10B981";
+        strengthLabel.textContent = "Segura";
+        strengthLabel.style.color = "#059669";
+      }
+    });
+
+    document.getElementById("togglePasswordBtn").addEventListener("click", () => {
+      passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+    });
+
+    function saveSession(email, provider) {
+      const session = { email, provider, loggedAt: new Date().toISOString() };
+      try {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
+      } catch (e) {}
+      renderUser(session);
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appRoot").classList.remove("hidden");
+    }
+
+    function renderUser(session) {
+      document.getElementById("profileEmail").textContent = session.email;
+      document.getElementById("profileProvider").textContent = `Acceso mediante ${session.provider}`;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value.trim();
+      if (!email) return;
+      saveSession(email, "Correo electrónico");
+    });
+
+    function loginWithProvider(provider) {
+      saveSession(`usuario@${provider.toLowerCase()}.com`, provider);
+    }
+
+    function logout() {
+      try {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+      } catch (e) {}
+      document.getElementById("appRoot").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginForm").reset();
+      strengthWrapper.classList.add("hidden");
+    }
+
+    const tabTitles = {
+      inicio: "Inicio",
+      descubrir: "Descubrir",
+      perfil: "Perfil"
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+        document.getElementById(`view-${target}`).classList.add("active");
+        document.getElementById("headerTitle").textContent = tabTitles[target];
+      });
+    });
+
+    function startApp() {
+      playSplashSequence(() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || "null");
+          if (saved && saved.email) {
+            renderUser(saved);
+            document.getElementById("appRoot").classList.remove("hidden");
+            document.getElementById("loginScreen").classList.add("hidden");
+          } else {
+            document.getElementById("loginScreen").classList.remove("hidden");
+            document.getElementById("appRoot").classList.add("hidden");
+          }
+        } catch (e) {
+          document.getElementById("loginScreen").classList.remove("hidden");
+          document.getElementById("appRoot").classList.add("hidden");
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", startApp);
+    } else {
+      startApp();
+    }
+  </script>
+</body>
+</html>
